@@ -73,25 +73,25 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)bin\intermediates\$(Platform)\$(Configuration)\</IntDir>
-    <IncludePath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Libraries\include;$(ProjectDir)src\Vendor;$(ProjectDir)src\Graphics;$(ProjectDir)src\Core;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)bin\intermediates\$(Platform)\$(Configuration)\</IntDir>
-    <IncludePath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Libraries\include;$(ProjectDir)src\Vendor;$(ProjectDir)src\Graphics;$(ProjectDir)src\Core;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)bin\intermediates\$(Platform)\$(Configuration)\</IntDir>
-    <IncludePath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Libraries\include;$(ProjectDir)src\Vendor;$(ProjectDir)src\Graphics;$(ProjectDir)src\Core;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)bin\intermediates\$(Platform)\$(Configuration)\</IntDir>
-    <IncludePath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\include;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Libraries\include;$(ProjectDir)src\Vendor;$(ProjectDir)src\Graphics;$(ProjectDir)src\Core;$(IncludePath)</IncludePath>
     <LibraryPath>C:\Podaci\Fakultet\Master_studije\Semestar_I\Napredna računarska grafika\Projekat\Projekat_napredna_racunarska_grafika\Libraries\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -151,7 +151,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Graphics\Deleteable.cpp" />
+    <ClCompile Include="src\Graphics\GLResource.cpp" />
+    <ClCompile Include="src\Graphics\Shader.cpp" />
     <ClCompile Include="src\main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Graphics\Buffers\EBO.h" />
+    <ClInclude Include="src\Graphics\Buffers\VAO.h" />
+    <ClInclude Include="src\Graphics\Buffers\VBO.h" />
+    <ClInclude Include="src\Graphics\Deleteable.h" />
+    <ClInclude Include="src\Graphics\GLResource.h" />
+    <ClInclude Include="src\Graphics\Shader.h" />
+    <ClInclude Include="src\Utils\Logger.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
