@@ -7,15 +7,11 @@ std::string FileReader::getFileContents(std::string filename)
 	std::ifstream file(filename, std::ios::binary);
 	if (file.good())
 	{
-		auto fileSize = file.tellg();
+		std::string contents;
 		file.seekg(0, std::ios::end);
-
-		std::string contents(static_cast<size_t>(fileSize), '\0');
-		if (file.read(&contents[0], contents.size()))
-		{
-			LOG_ERR("Citanje fajla '{}' nije uspelo.", filename);
-			return {};
-		}
+		contents.resize(file.tellg());
+		file.seekg(0, std::ios::beg);
+		file.read(&contents[0], contents.size());
 		file.close();
 		return(contents);
 	}

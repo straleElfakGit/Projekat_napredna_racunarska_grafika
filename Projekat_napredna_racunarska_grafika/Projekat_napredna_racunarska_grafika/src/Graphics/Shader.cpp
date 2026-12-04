@@ -21,6 +21,8 @@ GLuint Shader::CreateShader(GLenum type, const char* shaderSource, const std::st
 	glGetShaderiv(shaderID, GL_COMPILE_STATUS, &success);
 	if (!success)
 		printCompileError(shaderID, Stype);
+
+	return shaderID;
 }
 
 Shader::Shader(std::string vertexFile, std::string fragmentFile)
