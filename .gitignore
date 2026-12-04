@@ -54,3 +54,5 @@ out/
 # !*.sln
 # !*.vcxproj
 # !*.vcxproj.filters
+
+!assets/**/*.obj
