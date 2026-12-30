@@ -101,6 +101,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\imgui;$(SolutionDir)Libraries\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -117,6 +118,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\imgui;$(SolutionDir)Libraries\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -131,6 +133,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\imgui;$(SolutionDir)Libraries\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -147,6 +150,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\imgui;$(SolutionDir)Libraries\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -155,6 +159,20 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Libraries\imgui\backends\imgui_impl_glfw.cpp" />
+    <ClCompile Include="..\Libraries\imgui\backends\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="..\Libraries\imgui\imgui.cpp" />
+    <ClCompile Include="..\Libraries\imgui\imgui_demo.cpp" />
+    <ClCompile Include="..\Libraries\imgui\imgui_draw.cpp" />
+    <ClCompile Include="..\Libraries\imgui\imgui_tables.cpp" />
+    <ClCompile Include="..\Libraries\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="src\Core\Application\Application.cpp" />
+    <ClCompile Include="src\Core\Application\ApplicationBase.cpp" />
+    <ClCompile Include="src\Core\Phases\Phase0\ScenePhase0.cpp" />
+    <ClCompile Include="src\Core\ResourceManager\ResourceManager.cpp" />
+    <ClCompile Include="src\Core\Scene\SceneMenu.cpp" />
+    <ClCompile Include="src\Core\Window\Window.cpp" />
+    <ClCompile Include="src\Graphics\Camera\Camera.cpp" />
     <ClCompile Include="src\Vendor\glad.c" />
     <ClCompile Include="src\Graphics\Deleteable.cpp" />
     <ClCompile Include="src\Graphics\GLResource.cpp" />
@@ -164,9 +182,18 @@
     <ClCompile Include="src\Utils\Logging\Logger.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Core\Application\Application.h" />
+    <ClInclude Include="src\Core\Application\ApplicationBase.h" />
+    <ClInclude Include="src\Core\Phases\Phase0\ScenePhase0.h" />
+    <ClInclude Include="src\Core\Scene\Scene.h" />
+    <ClInclude Include="src\Core\Scene\SceneMenu.h" />
+    <ClInclude Include="src\Core\Window\DefaultWindowConfig.h" />
+    <ClInclude Include="src\Core\ResourceManager\ResourceManager.h" />
+    <ClInclude Include="src\Core\Window\Window.h" />
     <ClInclude Include="src\Graphics\Buffers\EBO.h" />
     <ClInclude Include="src\Graphics\Buffers\VAO.h" />
     <ClInclude Include="src\Graphics\Buffers\VBO.h" />
+    <ClInclude Include="src\Graphics\Camera\Camera.h" />
     <ClInclude Include="src\Graphics\Deleteable.h" />
     <ClInclude Include="src\Graphics\GLResource.h" />
     <ClInclude Include="src\Graphics\Shader.h" />
@@ -174,8 +201,8 @@
     <ClInclude Include="src\Utils\Logging\Logger.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="assets\Shaders\default.frag" />
-    <None Include="assets\Shaders\default.vert" />
+    <None Include="assets\Shaders\phase0\default.frag" />
+    <None Include="assets\Shaders\phase0\default.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -25,6 +25,23 @@ GLuint Shader::CreateShader(GLenum type, const char* shaderSource, const std::st
 	return shaderID;
 }
 
+bool Shader::CheckLinkStatus(GLuint programID) const
+{
+	GLint success = GL_FALSE;
+	glGetProgramiv(programID, GL_LINK_STATUS, &success);
+	if (success == GL_TRUE)
+		return true;
+
+	GLint logLength = 0;
+	glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &logLength);
+
+	std::vector<char> infoLog(logLength + 1, '\0');
+	glGetProgramInfoLog(programID, logLength, nullptr, infoLog.data());
+
+	LOG_ERR("SHADER_PROGRAM_LINKING_FAILED\n{}\n", infoLog.data());
+	return false;
+}
+
 Shader::Shader(std::string vertexFile, std::string fragmentFile)
 {
 	LOG_FUNC();
@@ -40,8 +57,21 @@ Shader::Shader(std::string vertexFile, std::string fragmentFile)
 	glAttachShader(ID, fragmentShader);
 	glLinkProgram(ID);
 
+	const bool linked = CheckLinkStatus(ID);
+	if (!linked) {
+		glDeleteProgram(ID);
+		ID = 0;
+	}
+
+	glDetachShader(ID, vertexShader);
+	glDetachShader(ID, fragmentShader);
 	glDeleteShader(vertexShader);
 	glDeleteShader(fragmentShader);
+}
+
+std::unique_ptr<Shader> Shader::CreateUnique(std::string vertexFile, std::string fragmentFile)
+{
+	return std::make_unique<Shader>(vertexFile, fragmentFile);
 }
 
 Shader::~Shader()
@@ -68,4 +98,43 @@ void Shader::Unbind() const
 void Shader::DeleteSpecific()
 {
 	glDeleteProgram(ID);
+}
+
+GLint Shader::GetUniformLocation(const std::string& name) const
+{
+	auto it = uniformLocationCache.find(name);
+	if (it != uniformLocationCache.end())
+		return it->second;
+
+	int location = glGetUniformLocation(this->ID, name.c_str());
+	if (location == -1)
+		LOG_WARN("Uniform {} ne postoji.", name);
+	uniformLocationCache[name] = location;
+	return location;
+}
+
+void Shader::setBool(const std::string& name, bool value) const
+{
+	glUniform1i(GetUniformLocation(name), (int)value);
+}
+
+void Shader::setInt(const std::string& name, int value) const
+{
+	glUniform1i(GetUniformLocation(name), value);
+}
+
+void Shader::setUint(const std::string& name, unsigned int value) const
+{
+	glUniform1ui(GetUniformLocation(name), value);
+}
+
+void Shader::setFloat(const std::string& name, float value) const
+{
+	glUniform1f(GetUniformLocation(name), value);
+}
+
+void Shader::setMatrix(const std::string& name, const glm::mat4& matrix) const
+{
+	GLint matLocation = GetUniformLocation(name);
+	glUniformMatrix4fv(matLocation, 1, GL_FALSE, glm::value_ptr(matrix));
 }

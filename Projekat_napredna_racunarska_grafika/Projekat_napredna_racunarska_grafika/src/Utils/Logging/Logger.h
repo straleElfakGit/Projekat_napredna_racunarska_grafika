@@ -31,6 +31,19 @@
 #define LOG_FUNC()
 #endif
 
+#include <cstdlib>
+
+#define ASSERT_MSG(condition, ...)                                        \
+    do {                                                                  \
+        if (!(condition)) {                                               \
+            SPDLOG_LOGGER_CRITICAL(Logger::GetAssertLogger(),             \
+                                   "[ASSERTION FAILED]: {}", #condition); \
+            SPDLOG_LOGGER_CRITICAL(Logger::GetAssertLogger(), __VA_ARGS__); \
+            Logger::GetAssertLogger()->flush();                           \
+            std::abort();                                                 \
+        }                                                                 \
+    } while (0)
+
 class Logger
 {
 private:

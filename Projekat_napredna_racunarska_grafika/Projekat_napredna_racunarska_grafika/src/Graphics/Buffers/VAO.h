@@ -14,7 +14,7 @@ public:
 	VAO();
 	~VAO();
 
-	void LinkAttrib(VBO<T>& VBO, GLuint layout, GLuint numComponents, GLenum type, GLsizeiptr stride, void* offset);
+	void LinkAttrib(VBO<T>& vbo, GLuint layout, GLuint numComponents, GLenum type, GLsizeiptr stride, void* offset);
 	virtual void Bind() const override;
 	virtual void Unbind() const override;
 };
@@ -23,12 +23,14 @@ template<typename T>
 VAO<T>::VAO()
 {
 	glGenVertexArrays(1, &ID);
+	glBindVertexArray(ID);
 	LOG_FUNC();
 }
 
 template<typename T>
-void VAO<T>::LinkAttrib(VBO<T>& VBO, GLuint layout, GLuint numComponents, GLenum type, GLsizeiptr stride, void* offset)
+void VAO<T>::LinkAttrib(VBO<T>& vbo, GLuint layout, GLuint numComponents, GLenum type, GLsizeiptr stride, void* offset)
 {
+	vbo.Bind();
 	glBindVertexArray(ID);
 	glVertexAttribPointer(layout, numComponents, type, GL_FALSE, stride, offset);
 	glEnableVertexAttribArray(layout);
