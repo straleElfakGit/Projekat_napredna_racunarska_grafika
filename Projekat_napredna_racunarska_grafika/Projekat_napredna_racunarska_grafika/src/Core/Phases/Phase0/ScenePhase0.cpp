@@ -19,7 +19,10 @@ ScenePhase0::ScenePhase0(ApplicationBase* app) : Scene(app)
 	EBOPtr->Unbind();
 }
 
-ScenePhase0::~ScenePhase0() {}
+ScenePhase0::~ScenePhase0() 
+{
+	glEnable(GL_DEPTH_TEST);
+}
 
 void ScenePhase0::Update(float deltaTime)
 {
@@ -43,7 +46,7 @@ void ScenePhase0::Update(float deltaTime)
 void ScenePhase0::Render()
 {
 	glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
-	glClear(GL_COLOR_BUFFER_BIT);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	VAOPtr->Bind();
 
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);

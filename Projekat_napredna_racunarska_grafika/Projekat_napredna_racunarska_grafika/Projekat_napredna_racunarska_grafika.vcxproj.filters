@@ -78,6 +78,18 @@
     <ClCompile Include="src\Core\Phases\Phase0\ScenePhase0.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\Vendor\stb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Graphics\Texture\Texture.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Core\Mesh\MeshGenerator\MeshIndicesGenerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Core\Phases\Phase1\ScenePhase1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Graphics\Deleteable.h">
@@ -131,9 +143,20 @@
     <ClInclude Include="src\Core\Phases\Phase0\ScenePhase0.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\Graphics\Texture\Texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Core\Mesh\MeshGenerator\MeshIndicesGenerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Core\Phases\Phase1\ScenePhase1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\Shaders\phase0\default.vert" />
     <None Include="assets\Shaders\phase0\default.frag" />
+    <None Include="assets\Shaders\phase1\default.vert" />
+    <None Include="assets\Shaders\phase1\default.frag" />
   </ItemGroup>
 </Project>

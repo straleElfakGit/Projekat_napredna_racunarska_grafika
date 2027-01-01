@@ -36,6 +36,12 @@ Window::Window(ApplicationBase* app, const WindowData& data) : data(data)
     glDebugMessageControl(GL_DONT_CARE, GL_DEBUG_TYPE_ERROR, GL_DONT_CARE, 0, nullptr, GL_TRUE);
 #endif
 
+    GLint flags = 0;
+    glGetIntegerv(GL_CONTEXT_FLAGS, &flags);
+    if (!(flags & GL_CONTEXT_FLAG_DEBUG_BIT))
+        LOG_ERR("Debug kontekst nije dobijen");
+
+
     SetUserPointer(&this->data);
     SetVSync(data.VSync);
     UpdateSize();

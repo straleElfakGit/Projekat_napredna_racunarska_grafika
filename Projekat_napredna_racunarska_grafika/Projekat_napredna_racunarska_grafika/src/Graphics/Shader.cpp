@@ -123,6 +123,11 @@ void Shader::setInt(const std::string& name, int value) const
 	glUniform1i(GetUniformLocation(name), value);
 }
 
+void Shader::setTextureUnit(const std::string& name, int value) const
+{
+	glUniform1i(GetUniformLocation(name), value);
+}
+
 void Shader::setUint(const std::string& name, unsigned int value) const
 {
 	glUniform1ui(GetUniformLocation(name), value);

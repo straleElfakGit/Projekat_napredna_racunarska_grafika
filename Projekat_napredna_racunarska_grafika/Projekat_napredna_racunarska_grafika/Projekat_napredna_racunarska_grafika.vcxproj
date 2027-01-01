@@ -168,11 +168,14 @@
     <ClCompile Include="..\Libraries\imgui\imgui_widgets.cpp" />
     <ClCompile Include="src\Core\Application\Application.cpp" />
     <ClCompile Include="src\Core\Application\ApplicationBase.cpp" />
+    <ClCompile Include="src\Core\Mesh\MeshGenerator\MeshIndicesGenerator.cpp" />
     <ClCompile Include="src\Core\Phases\Phase0\ScenePhase0.cpp" />
+    <ClCompile Include="src\Core\Phases\Phase1\ScenePhase1.cpp" />
     <ClCompile Include="src\Core\ResourceManager\ResourceManager.cpp" />
     <ClCompile Include="src\Core\Scene\SceneMenu.cpp" />
     <ClCompile Include="src\Core\Window\Window.cpp" />
     <ClCompile Include="src\Graphics\Camera\Camera.cpp" />
+    <ClCompile Include="src\Graphics\Texture\Texture.cpp" />
     <ClCompile Include="src\Vendor\glad.c" />
     <ClCompile Include="src\Graphics\Deleteable.cpp" />
     <ClCompile Include="src\Graphics\GLResource.cpp" />
@@ -180,11 +183,14 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Utils\FileManagement\FileReader.cpp" />
     <ClCompile Include="src\Utils\Logging\Logger.cpp" />
+    <ClCompile Include="src\Vendor\stb.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Core\Application\Application.h" />
     <ClInclude Include="src\Core\Application\ApplicationBase.h" />
+    <ClInclude Include="src\Core\Mesh\MeshGenerator\MeshIndicesGenerator.h" />
     <ClInclude Include="src\Core\Phases\Phase0\ScenePhase0.h" />
+    <ClInclude Include="src\Core\Phases\Phase1\ScenePhase1.h" />
     <ClInclude Include="src\Core\Scene\Scene.h" />
     <ClInclude Include="src\Core\Scene\SceneMenu.h" />
     <ClInclude Include="src\Core\Window\DefaultWindowConfig.h" />
@@ -197,12 +203,15 @@
     <ClInclude Include="src\Graphics\Deleteable.h" />
     <ClInclude Include="src\Graphics\GLResource.h" />
     <ClInclude Include="src\Graphics\Shader.h" />
+    <ClInclude Include="src\Graphics\Texture\Texture.h" />
     <ClInclude Include="src\Utils\FileManagement\FileReader.h" />
     <ClInclude Include="src\Utils\Logging\Logger.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\Shaders\phase0\default.frag" />
     <None Include="assets\Shaders\phase0\default.vert" />
+    <None Include="assets\Shaders\phase1\default.frag" />
+    <None Include="assets\Shaders\phase1\default.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
