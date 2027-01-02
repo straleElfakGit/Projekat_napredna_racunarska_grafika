@@ -8,6 +8,23 @@
 #include <memory>
 #include "GLResource.h"
 
+struct ShaderInput
+{
+	std::string shaderSource;
+	GLenum type;
+
+	std::string GetShaderType() const {
+		switch (type) {
+			case GL_VERTEX_SHADER:
+				return "VERTEX";
+			case GL_FRAGMENT_SHADER:
+				return "FRAGMET";
+			default :
+				return "TESSALLATION";
+		}
+	}
+};
+
 class Shader : public GLResource
 {
 private:
@@ -22,9 +39,12 @@ protected:
 	bool CheckLinkStatus(GLuint programID) const;
 
 public:
-	Shader(std::string vertexFile, std::string fragmentFile);
+	Shader(const std::string& vertexFile, const std::string& fragmentFile);
+	Shader(const std::vector<ShaderInput>& shaderInputs);
 	static std::unique_ptr<Shader> CreateUnique(
-		std::string vertexFile, std::string fragmentFile);
+		const std::string& vertexFile, const std::string& fragmentFile);
+	static std::unique_ptr<Shader> CreateUnique(
+		const std::vector<ShaderInput>& shaderInputs);
 
 	~Shader();
 

@@ -28,6 +28,7 @@ public:
 	ResourceManager& operator=(const ResourceManager&) = delete;
 
 	Shader* GetOrLoadShader(const std::string& name, const std::string& vertPath, const std::string& fragPath);
+	Shader* GetOrLoadShader(const std::string& name, const std::vector<ShaderInput>& shaderInputs);
 	Shader* GetShader(const std::string& name);
 
 	Texture* GetOrLoadTexture(const std::string& name, const std::string& image, GLuint slot, const TextureSettings& settings = {});

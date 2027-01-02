@@ -42,7 +42,7 @@ bool Shader::CheckLinkStatus(GLuint programID) const
 	return false;
 }
 
-Shader::Shader(std::string vertexFile, std::string fragmentFile)
+Shader::Shader(const std::string& vertexFile, const std::string& fragmentFile)
 {
 	LOG_FUNC();
 
@@ -69,9 +69,42 @@ Shader::Shader(std::string vertexFile, std::string fragmentFile)
 	glDeleteShader(fragmentShader);
 }
 
-std::unique_ptr<Shader> Shader::CreateUnique(std::string vertexFile, std::string fragmentFile)
+std::unique_ptr<Shader> Shader::CreateUnique(const std::string& vertexFile, const std::string& fragmentFile)
 {
 	return std::make_unique<Shader>(vertexFile, fragmentFile);
+}
+
+Shader::Shader(const std::vector<ShaderInput>& shaderInputs)
+{
+	LOG_FUNC();
+	int n = shaderInputs.size();
+	std::vector<GLuint> shaderIDs(n);
+
+	for (int i = 0; i < n; i++) {
+		std::string shaderCode = FileReader::getFileContents(shaderInputs[i].shaderSource);
+		shaderIDs[i] = CreateShader(shaderInputs[i].type, shaderCode.c_str(), shaderInputs[i].GetShaderType());
+	}
+
+	ID = glCreateProgram();
+	for (int i = 0; i < n; i++)
+		glAttachShader(ID, shaderIDs[i]);
+	glLinkProgram(ID);
+
+	const bool linked = CheckLinkStatus(ID);
+	if (!linked) {
+		glDeleteProgram(ID);
+		ID = 0;
+	}
+
+	for (int i = 0; i < n; i++) {
+		glDetachShader(ID, shaderIDs[i]);
+		glDeleteShader(shaderIDs[i]);
+	}
+}
+
+std::unique_ptr<Shader> Shader::CreateUnique(const std::vector<ShaderInput>& shaderInputs)
+{
+	return std::make_unique<Shader>(shaderInputs);
 }
 
 Shader::~Shader()

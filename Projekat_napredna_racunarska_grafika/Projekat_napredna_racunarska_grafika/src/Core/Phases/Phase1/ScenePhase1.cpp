@@ -5,7 +5,11 @@
 ScenePhase1::ScenePhase1(ApplicationBase* app) : Scene(app)
 {
 	ResourceManager& rm = ResourceManager::GetInstance();
-	shaderPtr = rm.GetOrLoadShader("ShaderPhase1", "assets/Shaders/phase1/default.vert", "assets/Shaders/phase1/default.frag");
+	std::vector<ShaderInput> shaderInputs = {
+		{"assets/Shaders/phase1/default.vert", GL_VERTEX_SHADER},
+		{"assets/Shaders/phase1/default.frag", GL_FRAGMENT_SHADER}
+	};
+	shaderPtr = rm.GetOrLoadShader("ShaderPhase1", shaderInputs);
 	TextureSettings ts = { false, false, GL_NEAREST, GL_NEAREST, GL_CLAMP_TO_EDGE };
 	terrainStructureTexturePtr = rm.GetOrLoadTexture("TerrainStructure1025x1025", "assets/Textures/ps_height_1k.png", 0, ts);
 	TextureSettings colorTs = { true, true, GL_LINEAR_MIPMAP_LINEAR, GL_LINEAR, GL_CLAMP_TO_EDGE };

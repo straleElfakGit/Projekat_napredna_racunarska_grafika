@@ -15,6 +15,20 @@ Shader* ResourceManager::GetOrLoadShader(const std::string& name, const std::str
 	return rawPtr;
 }
 
+Shader* ResourceManager::GetOrLoadShader(const std::string& name, const std::vector<ShaderInput>& shaderInputs)
+{
+	auto it = shaders.find(name);
+	if (it != shaders.end())
+		return it->second.get();
+
+	LOG_INFO("Loading new Shader: {}", name);
+
+	auto shader = Shader::CreateUnique(shaderInputs);
+	Shader* rawPtr = shader.get();
+	shaders[name] = std::move(shader);
+	return rawPtr;
+}
+
 Shader* ResourceManager::GetShader(const std::string& name)
 {
 	auto it = shaders.find(name);
